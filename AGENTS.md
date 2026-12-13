@@ -168,6 +168,9 @@ Pure-Python least squares; **no numpy/scipy dependency**.
 - Commit messages: imperative, scoped (e.g. `pid: add anti-windup clamp`).
 - Deep-dive documentation: `docs/CONTROLLO.md` (Italian) for the curve, PID, weights and
   offsets.
+- Brand images live in `custom_components/opentherm_thermostat/brand/` (Home Assistant
+  2026.3+ reads them locally). The `home-assistant/brands` repository no longer accepts
+  brand icons for new custom integrations; do not open a PR there.
 
 ## Current status
 
@@ -180,11 +183,13 @@ Pure-Python least squares; **no numpy/scipy dependency**.
 - [x] Integration tests: config flow, shadow never writes, active writes and releases,
       manual mode uses the manual flow.
 - [x] Replay CLI (`scripts/replay.py`) and parity test for the historical log.
-- [x] Public GitHub repository and releases (`v0.1.0` through `v0.1.3`).
+- [x] Public GitHub repository and releases (`v0.1.0` through `v0.1.4`).
+- [x] Local brand assets in `custom_components/opentherm_thermostat/brand/` (icon 256/512,
+      logo 252/504, dark logo); `v0.1.4`.
 - [x] HACS, Hassfest and CI validation green on the public repository.
 - [x] Installed and configured on the live instance in `shadow`.
 - [ ] Run the replay on the real `/share/riscaldamento/riscaldamento.db`.
-- [ ] Compare in shadow, update the live files to 0.1.3, then activate.
+- [ ] Compare in shadow, update the live files to 0.1.4, then activate.
 
 ## Live installation (2026-12-13)
 
