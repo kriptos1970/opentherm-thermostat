@@ -23,7 +23,24 @@ from .const import (
 from .entity import OpenThermThermostatEntity
 
 
-class OpenThermThermostatClimate(OpenThermThermostatEntity, ClimateEntity):
+class _ClimateTemperatureCompat:
+    """Expose native temperatures on Home Assistant versions before 2026.12."""
+
+    if not hasattr(ClimateEntity, "native_current_temperature"):
+        _attr_temperature_unit = UnitOfTemperature.CELSIUS
+
+        @property
+        def current_temperature(self) -> float | None:
+            return self.native_current_temperature
+
+        @property
+        def target_temperature(self) -> float | None:
+            return self.native_target_temperature
+
+
+class OpenThermThermostatClimate(
+    OpenThermThermostatEntity, _ClimateTemperatureCompat, ClimateEntity
+):
     """The modulating thermostat exposed to Home Assistant."""
 
     _attr_name = None
@@ -32,19 +49,19 @@ class OpenThermThermostatClimate(OpenThermThermostatEntity, ClimateEntity):
         ClimateEntityFeature.TARGET_TEMPERATURE | ClimateEntityFeature.PRESET_MODE
     )
     _attr_preset_modes = list(PRESETS)
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_target_temperature_step = 0.1
     _attr_min_temp = TARGET_MIN
     _attr_max_temp = TARGET_MAX
     _attr_icon = "mdi:radiator"
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         result = self.runtime.last_result
         return None if result is None else result.room_temperature
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         return self.runtime.current_target
 
     @property
