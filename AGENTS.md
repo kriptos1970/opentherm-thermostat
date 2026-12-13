@@ -147,9 +147,10 @@ Pure-Python least squares; **no numpy/scipy dependency**.
 - [x] Integration tests: config flow, shadow never writes, active writes and releases,
       manual mode uses the manual flow.
 - [x] Replay CLI (`scripts/replay.py`) and parity test for the historical log.
-- [x] Public GitHub repository and `v0.1.0` release.
+- [x] Public GitHub repository and releases (`v0.1.0`, `v0.1.1`).
+- [x] HACS, Hassfest and CI validation green on the public repository.
 - [ ] Run the replay on the real `/share/riscaldamento/riscaldamento.db`.
-- [ ] HACS validation on the public repository.
+- [ ] Install on the live instance, compare in shadow, then activate.
 
 ## Historical data for replay and autotune
 
