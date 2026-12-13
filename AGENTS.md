@@ -173,10 +173,11 @@ Pure-Python least squares; **no numpy/scipy dependency**.
   editing.
 - In shadow, `gate_open=true`, `demand=true`, computed flow ~51 °C at 10.5 °C outdoor and
   21.5 °C target. Nothing was written to the boiler.
-- Dashboard `caldaia-opentherm` (view `panoramica`): a **Termostato OpenTherm** grid section
-  was added at the top with the `climate.riscaldamento` thermostat card, runtime/control
-  selects, demand/window, CS calculated vs real, curve, error, integral, modulation, a 24 h
-  history graph and the tuning numbers.
+- Dashboard `caldaia-opentherm` (view `panoramica`): two grid sections were added at the top.
+  **Termostato OpenTherm** holds the `climate.riscaldamento` thermostat card and a 24 h
+  history graph (CS calculated, CS real, flow). **Controlli e taratura** holds the
+  runtime/control selects, demand/window, CS/curve/error/integral/modulation and the tuning
+  numbers.
 
 ## Historical data for replay and autotune
 
