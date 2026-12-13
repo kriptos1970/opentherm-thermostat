@@ -142,9 +142,12 @@ Pure-Python least squares; **no numpy/scipy dependency**.
 - [x] Pure logic: PID, heating curve, thermostat controller, autotune (FOPDT + IMC).
 - [x] AppDaemon source reviewed; controller corrected to match it 1:1.
 - [x] Unit tests for the pure logic, including tick-by-tick parity with the old law.
-- [ ] Home Assistant wiring: config flow, coordinator, entities, services.
-- [ ] Shadow mode and historical replay from `/share/riscaldamento/riscaldamento.db`.
-- [ ] Integration tests / HACS validation.
+- [x] Home Assistant wiring: config/options flow, coordinator, climate, number,
+      select, sensor, binary_sensor, button, services, diagnostics.
+- [x] Integration tests: config flow, shadow never writes, active writes and releases,
+      manual mode uses the manual flow.
+- [ ] Historical replay from `/share/riscaldamento/riscaldamento.db`.
+- [ ] HACS validation and first public release.
 
 ## Historical data for replay and autotune
 

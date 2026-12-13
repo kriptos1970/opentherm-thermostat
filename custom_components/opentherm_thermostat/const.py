@@ -57,3 +57,60 @@ MODES = (MODE_OFF, MODE_SHADOW, MODE_ACTIVE, MODE_MANUAL)
 DEFAULT_AUTOTUNE_MAX_DELAY_STEPS = 10
 DEFAULT_AUTOTUNE_MIN_SAMPLES = 60
 DEFAULT_AUTOTUNE_MAX_RELATIVE_CHANGE = 0.30
+
+# Config entry keys
+CONF_GATEWAY_ID = "gateway_id"
+CONF_GATE_MODE = "gate_mode"
+CONF_TARGET_ENTITY = "target_entity"
+CONF_OUTDOOR_TEMPERATURE = "outdoor_temperature"
+CONF_BOILER_STATUS = "boiler_status"
+CONF_DHW_SENSOR = "dhw_sensor"
+CONF_FAULT_SENSOR = "fault_sensor"
+CONF_ACTUAL_FLOW_SENSOR = "actual_flow_sensor"
+CONF_FLOW_SENSOR = "flow_sensor"
+CONF_RETURN_SENSOR = "return_sensor"
+CONF_MODULATION_SENSOR = "modulation_sensor"
+CONF_CH_SENSOR = "ch_sensor"
+CONF_FLAME_SENSOR = "flame_sensor"
+CONF_ROOMS = "rooms"
+CONF_WINDOWS = "windows"
+CONF_RUNTIME_MODE = "runtime_mode"
+CONF_CONTROL_MODE = "control_mode"
+CONF_TARGET_TEMPERATURE = "target_temperature"
+CONF_MANUAL_FLOW = "manual_flow"
+CONF_MAX_MODULATION = "max_modulation"
+CONF_PRESET = "preset"
+CONF_KP = "kp"
+CONF_KI = "ki"
+CONF_KD = "kd"
+CONF_SLOPE = "slope"
+CONF_OFFSET = "offset"
+CONF_FLOW_MIN = "flow_min"
+CONF_FLOW_MAX = "flow_max"
+CONF_COMFORT_BAND = "comfort_band"
+CONF_RAMP_TAU = "ramp_tau"
+CONF_RAMP_MAX_RATE = "ramp_max_rate"
+CONF_WINDOW_PENALTY = "window_penalty"
+
+DEFAULT_GATEWAY_ID = "otgw"
+DEFAULT_TARGET_TEMPERATURE = 21.0
+TARGET_MIN = 5.0
+TARGET_MAX = 30.0
+DEFAULT_PRESET = "comfort"
+PRESETS = ("comfort", "eco", "away", "boost")
+PRESET_OFFSETS = {"comfort": 0.0, "eco": -2.0, "away": -4.0, "boost": 2.0}
+
+PLATFORMS = ["climate", "number", "sensor", "select", "binary_sensor", "button"]
+
+# Services
+SERVICE_SET_RUNTIME_MODE = "set_runtime_mode"
+SERVICE_SET_CONTROL_MODE = "set_control_mode"
+SERVICE_RESET_PID = "reset_pid"
+SERVICE_SET_MANUAL_FLOW = "set_manual_flow"
+SERVICE_AUTOTUNE = "autotune"
+SERVICE_RELEASE = "release"
+
+# Storage
+STORAGE_VERSION = 1
+STORAGE_SAVE_DELAY = 60
+SAMPLE_BUFFER_SIZE = 5000

@@ -1,0 +1,111 @@
+set_runtime_mode:
+  name: Set runtime mode
+  description: Change the runtime mode (off, shadow, active, manual).
+  fields:
+    mode:
+      name: Mode
+      required: true
+      selector:
+        select:
+          options:
+            - off
+            - shadow
+            - active
+            - manual
+    entry_id:
+      name: Config entry
+      required: false
+      selector:
+        text:
+
+set_control_mode:
+  name: Set control mode
+  description: Change the control law (curve, curve_pid, pid).
+  fields:
+    mode:
+      name: Mode
+      required: true
+      selector:
+        select:
+          options:
+            - curve
+            - curve_pid
+            - pid
+    entry_id:
+      name: Config entry
+      required: false
+      selector:
+        text:
+
+reset_pid:
+  name: Reset PID
+  description: Reset the PID integral and derivative state.
+  fields:
+    entry_id:
+      name: Config entry
+      required: false
+      selector:
+        text:
+
+set_manual_flow:
+  name: Set manual flow
+  description: Set the flow setpoint used in manual mode.
+  fields:
+    flow:
+      name: Flow setpoint
+      required: true
+      selector:
+        number:
+          min: 20
+          max: 75
+          step: 0.5
+          unit_of_measurement: "°C"
+    entry_id:
+      name: Config entry
+      required: false
+      selector:
+        text:
+
+autotune:
+  name: Autotune
+  description: Analyse the sample buffer or apply the suggested gains.
+  fields:
+    action:
+      name: Action
+      required: true
+      selector:
+        select:
+          options:
+            - analyze
+            - apply
+    kp:
+      name: Kp override
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 10
+          step: 0.1
+    ki:
+      name: Ki override
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 0.5
+          step: 0.001
+    entry_id:
+      name: Config entry
+      required: false
+      selector:
+        text:
+
+release:
+  name: Release control setpoint
+  description: Send CS=0 and return control to the physical thermostat.
+  fields:
+    entry_id:
+      name: Config entry
+      required: false
+      selector:
+        text:
