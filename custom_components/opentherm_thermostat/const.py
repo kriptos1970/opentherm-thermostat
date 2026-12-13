@@ -4,7 +4,7 @@ from __future__ import annotations
 
 DOMAIN = "opentherm_thermostat"
 NAME = "OpenTherm Thermostat"
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 
 # Control loop (values from the existing AppDaemon app)
 DEFAULT_SAMPLE_TIME = 30.0  # seconds between ticks
