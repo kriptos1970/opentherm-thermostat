@@ -101,6 +101,12 @@ the mode selectors as `select` entities.
 5. For the full-thermostat behaviour, change the gate mode to **full** in the integration
    options, verify that DHW still takes priority, then activate.
 
+## Documentation
+
+- [Controllo: PID, curva, pesi e offset](docs/CONTROLLO.md) — scheda di approfondimento in
+  italiano su come viene calcolata la mandata: formula della curva, parametri, PID,
+  anti-windup, rampa, pesi delle stanze e offset.
+
 ## Services
 
 - `opentherm_thermostat.set_runtime_mode` — `off`, `shadow`, `active`, `manual`

@@ -166,6 +166,8 @@ Pure-Python least squares; **no numpy/scipy dependency**.
 - Lint: `ruff` (config in `pyproject.toml`).
 - No secrets, no real addresses, no API keys in the repo.
 - Commit messages: imperative, scoped (e.g. `pid: add anti-windup clamp`).
+- Deep-dive documentation: `docs/CONTROLLO.md` (Italian) for the curve, PID, weights and
+  offsets.
 
 ## Current status
 
