@@ -175,10 +175,10 @@ Pure-Python least squares; **no numpy/scipy dependency**.
   21.5 °C target. Nothing was written to the boiler.
 - Dashboard `caldaia-opentherm`: the view `panoramica` gained a **Termostato OpenTherm**
   grid section at the top (thermostat card + 24 h graph of CS calculated, CS real and flow).
-  A new view/tab **Controlli** (`path: controlli`) holds a markdown summary header and three
-  colour-coded sections: **Modalità** (runtime/control selects and demand/window tiles),
-  **Stato** (CS calculated/real with 24 h sparklines, curve, error, integral, modulation,
-  flow/return) and **Taratura** (Kp/Ki, curve, flow limits as slider tiles).
+  A new view/tab **Controlli** (`path: controlli`) holds a markdown summary header and six
+  colour-coded sections: **Modalità**, **PID e rampa**, **Curva e limiti**, **Stato**,
+  **Manuale e comandi** and **Stanze** (all five room weights and offsets). Every number,
+  select, diagnostic sensor and button exposed by the integration is reachable there.
 
 ## Historical data for replay and autotune
 
