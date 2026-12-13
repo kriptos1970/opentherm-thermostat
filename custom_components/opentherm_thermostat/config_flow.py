@@ -55,7 +55,9 @@ def _add_optional_entity(
         fields[vol.Optional(key)] = _entity(domain, multiple)
 
 
-def _schema(defaults: dict[str, Any], *, include_rooms: bool) -> vol.Schema:
+def _schema(
+    defaults: dict[str, Any], *, include_rooms: bool, require_rooms: bool = True
+) -> vol.Schema:
     fields: dict[Any, Any] = {
         vol.Required(
             CONF_GATEWAY_ID, default=defaults.get(CONF_GATEWAY_ID, DEFAULT_GATEWAY_ID)
@@ -88,9 +90,12 @@ def _schema(defaults: dict[str, Any], *, include_rooms: bool) -> vol.Schema:
         multiple=True,
     )
     if include_rooms:
-        fields[
+        room_key = (
             vol.Required(CONF_ROOMS, default=defaults.get(CONF_ROOMS, []))
-        ] = _entity("sensor", multiple=True)
+            if require_rooms
+            else vol.Optional(CONF_ROOMS, default=defaults.get(CONF_ROOMS, []))
+        )
+        fields[room_key] = _entity("sensor", multiple=True)
     return vol.Schema(fields)
 
 
@@ -135,5 +140,5 @@ class OpenThermThermostatOptionsFlow(config_entries.OptionsFlow):
         defaults = {**self.config_entry.data, **self.config_entry.options}
         return self.async_show_form(
             step_id="init",
-            data_schema=_schema(defaults, include_rooms=False),
+            data_schema=_schema(defaults, include_rooms=True, require_rooms=False),
         )

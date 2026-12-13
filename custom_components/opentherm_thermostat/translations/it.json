@@ -49,7 +49,8 @@
           "modulation_sensor": "Modulazione relativa",
           "ch_sensor": "Riscaldamento attivo",
           "flame_sensor": "Fiamma attiva",
-          "windows": "Sensori finestre"
+          "windows": "Sensori finestre",
+          "rooms": "Sensori temperatura stanze"
         }
       }
     }

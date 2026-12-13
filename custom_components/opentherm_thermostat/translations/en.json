@@ -49,7 +49,8 @@
           "modulation_sensor": "Relative modulation",
           "ch_sensor": "Central heating active",
           "flame_sensor": "Flame active",
-          "windows": "Window sensors"
+          "windows": "Window sensors",
+          "rooms": "Room temperature sensors"
         }
       }
     }
