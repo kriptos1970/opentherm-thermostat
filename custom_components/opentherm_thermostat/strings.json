@@ -37,12 +37,5 @@
     "abort": {
       "already_configured": "This gateway is already configured."
     }
-  },
-  "entity": {
-    "climate": {
-      "thermostat": {
-        "name": "Thermostat"
-      }
-    }
   }
 }

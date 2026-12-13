@@ -34,7 +34,7 @@ Alternatives rejected for now:
 
 ## Verified facts about the existing installation (2026-12-12)
 
-- `opentherm_gw` config entry `01M2GFSGVS4DZ211ZFJJ1RTBWE`, title "OpenTherm Gateway", loaded.
+- `opentherm_gw` config entry (id `<gateway_entry_id>`), title "OpenTherm Gateway", loaded.
 - Services used: `opentherm_gw.set_control_setpoint`, `set_central_heating_ovrd`,
   `set_max_modulation`, `set_outside_temperature`, `send_transparent_command`.
 - **No `set_max_ch_setpoint` service** is exposed; verify the native OTGW command if needed.
@@ -58,9 +58,9 @@ Alternatives rejected for now:
     setpoint, **not** the flow setpoint. `hvac_mode` is fixed to `heat` and cannot be changed
     (the integration raises). It is a monitor + room-setpoint override, not a controller.
   - `climate.opentherm_gateway_otgw_thermostat` — **`mqtt`** platform (entry
-    `01KR16KF5QX0MMWF8J6AF4MQ9V`, unique_id `otgw-CC50E3C1F608-thermostat`), a separate
-    MQTT-discovered device (likely the OTGW ESP firmware). It supports `off/heat/cool` and
-    must be investigated before any cutover: it may also write to the gateway.
+    `<mqtt_entry_id>`, unique_id `otgw-<mac>-thermostat`), a separate MQTT-discovered
+    device (likely the OTGW ESP firmware). It supports `off/heat/cool` and must be
+    investigated before any cutover: it may also write to the gateway.
 - Known tuning values: `Kp=2.0`, `Ki=0.05`, `Kd=0.0`, comfort band `0.5 °C`,
   flow limits `40–55 °C`, cycle ~60 s, watchdog 120 s.
 - Modes used by the old app: `off`, `shadow`, `active`, `manual`
