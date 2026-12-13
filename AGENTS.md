@@ -179,9 +179,10 @@ Pure-Python least squares; **no numpy/scipy dependency**.
   **Panoramica** with a dynamic hero template card, six metric cards and six status cards;
   a two-column **Taratura** of Mushroom number sliders; a **Controllo e comandi** column
   with Mushroom select cards, autotune/release actions and a shadow/active note; and a
-  full-width **Stanze** row with one compact card per room (weight + offset, room icon)
-  plus a summary card with total weight and average offset. Every number, select,
-  diagnostic sensor and button exposed by the integration is reachable there.
+  full-width **Stanze** row with one Mushroom panel per room (current temperature,
+  weight and offset, room icon) plus a summary card with total weight and average offset.
+  Every number, select, diagnostic sensor and button exposed by the integration is
+  reachable there.
 
 ## Historical data for replay and autotune
 
