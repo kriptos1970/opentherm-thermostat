@@ -175,12 +175,12 @@ Pure-Python least squares; **no numpy/scipy dependency**.
   21.5 °C target. Nothing was written to the boiler.
 - Dashboard `caldaia-opentherm`: the view `panoramica` gained a **Termostato OpenTherm**
   grid section at the top (thermostat card + 24 h graph of CS calculated, CS real and flow).
-  A new view/tab **Controlli** (`path: controlli`) holds a markdown summary header, three
-  badges and a full-width **Panoramica** (mode/control selects, status, CS sparklines,
-  diagnostics). Below it, three columns: **Taratura** (PID/ramp/curve/limits as compact
-  entities cards), **Stanze** (weights and offsets) and **Comandi** (autotune, release,
-  shadow/active note). Every number, select, diagnostic sensor and button exposed by the
-  integration is reachable there.
+  A new view/tab **Controlli** (`path: controlli`) uses Mushroom cards: a full-width
+  **Panoramica** with a dynamic hero template card, six metric cards and six status cards;
+  a two-column **Taratura** of Mushroom number sliders; a **Controllo e comandi** column
+  with Mushroom select cards, autotune/release actions and a shadow/active note; and a
+  full-width **Stanze** row with weights and offsets. Every number, select, diagnostic
+  sensor and button exposed by the integration is reachable there.
 
 ## Historical data for replay and autotune
 
