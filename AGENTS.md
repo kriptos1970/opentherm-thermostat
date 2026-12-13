@@ -100,18 +100,49 @@ CS     = clamp(CS, flow_min, flow_max) if CS > 0 else 0
 - If HA itself is down, the OTGW keeps the last override. This is a known limitation;
   mitigate with the existing external watchdog / hardware failsafe.
 
-## Entity model (planned)
+## Room weights and offsets (implemented)
 
-- `climate.riscaldamento` (name TBD) — owned by this integration.
-- `select` for control mode (`curve`, `curve_pid`, `pid`).
-- `number` entities: slope, offset, Kp, Ki, Kd, flow min/max, max modulation, comfort band.
-- `sensor` entities: flow setpoint, curve output, P/I/D terms, error, modulation, PID state.
-- `button` autotune, `switch` auto-apply (default off), `sensor` tuning suggestion.
+The controller uses a weighted average of the rooms:
+
+```
+T_media      = Σ (weight_i × T_i) / Σ weight_i
+offset_medio = Σ (weight_i × offset_i) / Σ weight_i
+error        = target + offset_medio − T_media
+```
+
+- **Weight** = how much a room contributes to the average. 1.0 is neutral; 0 excludes the
+  room; 1.5–2.0 makes it dominate. A room with weight 0 is skipped entirely (temperature
+  and offset).
+- **Offset** = a bias added to the **room target**, not to the measured temperature.
+  Positive offset asks for more heat for that room; negative asks for less. It is weighted
+  like the temperature.
+- Tuning: start all weights at 1.0 and offsets at 0.0; change one parameter at a time in
+  small steps (0.1–0.5 weight, 0.5 °C offset). Watch `sensor...room_temperature` and
+  `sensor...room_error`. Do not use offsets to hide a faulty sensor.
+- Current live values: Matrimoniale weight 1.5; Salone, Singola, Tinello, Ingresso weight
+  1.0; all offsets 0.0.
+
+## Entity model (implemented)
+
+- `climate.riscaldamento` — created as `climate.opentherm_thermostat`, renamed on the live
+  instance. Target, current temperature, presets, `hvac_action` and attributes for CS,
+  curve, PID terms, demand and error.
+- `select.opentherm_thermostat_runtime_mode` (`off/shadow/active/manual`) and
+  `select.opentherm_thermostat_control_mode` (`curve/curve_pid/pid`).
+- 13 global `number` entities: Kp, Ki, Kd, comfort band, ramp tau, ramp max rate, curve
+  slope, curve offset, flow min, flow max, window penalty, max modulation, manual flow.
+- 10 room `number` entities: weight and offset for each of the five rooms.
+- `sensor`: flow_setpoint, raw_flow_setpoint, curve_setpoint, pid_correction, room_error,
+  room_temperature, pid_integral, boiler_modulation, outdoor_temperature,
+  target_temperature, autotune_confidence.
+- `binary_sensor`: heat_demand, window_open, dhw_active, boiler_fault.
+- `button`: autotune_analyze, release_control_setpoint.
+- Services: set_runtime_mode, set_control_mode, reset_pid, set_manual_flow, autotune
+  (analyze/apply), release.
 - Keep `climate.termostato_opentherm` as **read-only telemetry** (room temperature, room
-  setpoint, flame/CH action): do not use it as the actuator and do not automate it. Hiding it
-  from the UI is fine; disabling it loses the physical thermostat's setpoint visibility.
-- Investigate the MQTT `climate.opentherm_gateway_otgw_thermostat` before deciding whether
-  to disable it: if its firmware writes the control setpoint, it is a competing controller.
+  setpoint, flame/CH action): do not use it as the actuator and do not automate it.
+- Investigate the MQTT `climate.opentherm_gateway_otgw_thermostat` before a cutover: if its
+  firmware writes the control setpoint, it is a competing controller.
 
 ## Autotune design
 
@@ -147,7 +178,7 @@ Pure-Python least squares; **no numpy/scipy dependency**.
 - [x] Integration tests: config flow, shadow never writes, active writes and releases,
       manual mode uses the manual flow.
 - [x] Replay CLI (`scripts/replay.py`) and parity test for the historical log.
-- [x] Public GitHub repository and releases (`v0.1.0`, `v0.1.1`).
+- [x] Public GitHub repository and releases (`v0.1.0` through `v0.1.3`).
 - [x] HACS, Hassfest and CI validation green on the public repository.
 - [x] Installed and configured on the live instance in `shadow`.
 - [ ] Run the replay on the real `/share/riscaldamento/riscaldamento.db`.
@@ -197,18 +228,41 @@ The old app writes SQLite to `/share/riscaldamento/riscaldamento.db`:
 Copy that database (or the CSV export) into the project before Phase 5. It is the
 ground truth for parity tests and for the first FOPDT identification.
 
-## Open decisions
+## Decisions (resolved)
 
-1. Linear curve vs multi-point curve.
-2. Conflict policy when another climate writes a setpoint — proposed: this integration wins.
-3. Release to Netatmo (`CS=0`) vs minimum flow when demand is zero.
-4. Final entity names (`climate.riscaldamento` vs keeping historical names).
-5. Autotune suggest-only vs auto-apply.
-6. Public HACS repository vs private/local.
-7. Availability of `set_max_ch_setpoint` via `send_transparent_command`.
+- Linear heating curve.
+- Release `CS=0` at zero demand.
+- Climate entity `climate.riscaldamento`.
+- Autotune suggestion only (explicit apply).
+- Public HACS repository.
+- Gate mode `supervisory` by default; `full` opt-in.
+- Room weights/offsets exposed as number entities.
 
-## Source of truth for the old behaviour
+## Still open
 
-The AppDaemon app source (`apps.yaml` + `.py`) was **not** available when this repository was
-created. Until it is reviewed, the old behaviour is reconstructed from HA entities and
-history. Do not assume undocumented workarounds exist; ask for the source before a cutover.
+1. MQTT `climate.opentherm_gateway_otgw_thermostat`: verify whether it writes the control
+   setpoint and whether it must be disabled before activating.
+2. Availability of `set_max_ch_setpoint` via `send_transparent_command`.
+3. Update the live files from 0.1.1 to 0.1.3 and run the replay on the real
+   `/share/riscaldamento/riscaldamento.db`.
+4. Validate in shadow before switching to `active` and, later, `full`.
+
+## Historical reference
+
+The AppDaemon source (`apps.yaml` + `riscaldamento.py`) was reviewed on 2026-12-13 and the
+controller matches it 1:1. The source is private and not committed; do not reintroduce its
+helper-based state.
+
+## Session handoff (2026-12-13)
+
+- The OpenCode session lives in this directory (moved from the parent `OpenTherm` folder).
+- Live integration: config entry loaded, `runtime_mode=shadow`, `gate_mode=supervisory`,
+  five rooms; target `climate.camera_da_letto`, boiler gate
+  `binary_sensor.modulating_thermostat_boiler`, DHW
+  `binary_sensor.opentherm_gateway_otgw_domestic_hot_water`; climate renamed
+  `climate.riscaldamento`.
+- Dashboard `caldaia-opentherm`: view `panoramica` has the **Termostato OpenTherm** section
+  (thermostat + 24 h graph); view `controlli` has the Mushroom controls tab.
+- Repository is at `v0.1.3`, HACS/Hassfest/CI green. The live files are still **0.1.1**.
+- Next actions: update the live files, copy `/share/riscaldamento/riscaldamento.db` for the
+  replay, compare in shadow, then activate and later evaluate `full` gate mode.
