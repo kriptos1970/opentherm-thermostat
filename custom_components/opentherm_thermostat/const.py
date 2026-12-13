@@ -1,0 +1,59 @@
+"""Constants for the OpenTherm Thermostat integration."""
+
+from __future__ import annotations
+
+DOMAIN = "opentherm_thermostat"
+NAME = "OpenTherm Thermostat"
+VERSION = "0.1.0"
+
+# Control loop (values from the existing AppDaemon app)
+DEFAULT_SAMPLE_TIME = 30.0  # seconds between ticks
+DEFAULT_SAMPLE_TIME_MINUTES = 0.5
+DEFAULT_FLOW_MIN = 40.0
+DEFAULT_FLOW_MAX = 55.0
+DEFAULT_COMFORT_BAND = 0.5
+DEFAULT_PID_BASE_FLOW = 45.0
+DEFAULT_CORRECTION_MIN = -1000.0
+DEFAULT_CORRECTION_MAX = 1000.0
+DEFAULT_INTEGRAL_MIN = -20.0
+DEFAULT_INTEGRAL_MAX = 20.0
+
+# Heating curve: base = 45.0 - 2.4 * (outdoor - 13.0)
+DEFAULT_CURVE_SLOPE = 2.4
+DEFAULT_CURVE_OFFSET = 45.0
+DEFAULT_CURVE_REFERENCE_OUTDOOR = 13.0
+DEFAULT_CURVE_REFERENCE_ROOM = 20.0
+
+# PID (Ki is per minute, matching the AppDaemon implementation)
+DEFAULT_KP = 2.0
+DEFAULT_KI = 0.05
+DEFAULT_KD = 0.0
+DEFAULT_DERIVATIVE_FILTER = 0.0
+
+# Ramp and window
+DEFAULT_RAMP_TAU = 20.0  # minutes
+DEFAULT_RAMP_MAX_RATE = 1.0  # °C per minute
+DEFAULT_WINDOW_PENALTY = 10.0
+
+# Control modes
+CONTROL_MODE_CURVE = "curve"
+CONTROL_MODE_CURVE_PID = "curve_pid"
+CONTROL_MODE_PID = "pid"
+CONTROL_MODES = (CONTROL_MODE_CURVE, CONTROL_MODE_CURVE_PID, CONTROL_MODE_PID)
+
+# Gate modes
+GATE_MODE_SUPERVISORY = "supervisory"
+GATE_MODE_FULL = "full"
+GATE_MODES = (GATE_MODE_SUPERVISORY, GATE_MODE_FULL)
+
+# Runtime modes (parity with the old AppDaemon app)
+MODE_OFF = "off"
+MODE_SHADOW = "shadow"
+MODE_ACTIVE = "active"
+MODE_MANUAL = "manual"
+MODES = (MODE_OFF, MODE_SHADOW, MODE_ACTIVE, MODE_MANUAL)
+
+# Autotune
+DEFAULT_AUTOTUNE_MAX_DELAY_STEPS = 10
+DEFAULT_AUTOTUNE_MIN_SAMPLES = 60
+DEFAULT_AUTOTUNE_MAX_RELATIVE_CHANGE = 0.30

@@ -1,0 +1,12 @@
+{
+  "domain": "opentherm_thermostat",
+  "name": "OpenTherm Thermostat",
+  "version": "0.1.0",
+  "documentation": "https://github.com/kriptos1970/opentherm-thermostat",
+  "issue_tracker": "https://github.com/kriptos1970/opentherm-thermostat/issues",
+  "dependencies": ["opentherm_gw"],
+  "codeowners": ["@kriptos1970"],
+  "config_flow": true,
+  "iot_class": "local_polling",
+  "integration_type": "device"
+}
