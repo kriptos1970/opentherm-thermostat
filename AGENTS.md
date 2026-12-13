@@ -149,8 +149,30 @@ Pure-Python least squares; **no numpy/scipy dependency**.
 - [x] Replay CLI (`scripts/replay.py`) and parity test for the historical log.
 - [x] Public GitHub repository and releases (`v0.1.0`, `v0.1.1`).
 - [x] HACS, Hassfest and CI validation green on the public repository.
+- [x] Installed and configured on the live instance in `shadow`.
 - [ ] Run the replay on the real `/share/riscaldamento/riscaldamento.db`.
-- [ ] Install on the live instance, compare in shadow, then activate.
+- [ ] Compare in shadow, update the live files to 0.1.3, then activate.
+
+## Live installation (2026-12-13)
+
+- Config entry `<live_entry_id>`, loaded, `runtime_mode=shadow`, `gate_mode=supervisory`.
+- 43 entities, none unavailable; `climate.opentherm_thermostat` renamed to
+  `climate.riscaldamento`.
+- Source entities:
+  - target: `climate.camera_da_letto` (Netatmo)
+  - outdoor: `sensor.weather_station_outdoor_module_temperatura`
+  - boiler gate: `binary_sensor.modulating_thermostat_boiler`
+  - DHW: `binary_sensor.opentherm_gateway_otgw_domestic_hot_water`
+  - fault: `binary_sensor.opentherm_gateway_otgw_fault`
+  - actual CS: `sensor.opentherm_gateway_otgw_control_setpoint`
+  - diagnostics: flow/return/modulation/CH/flame from the OTGW
+- Rooms: Matrimoniale (weight 1.5), Salone, Singola, Tinello, Ingresso (weight 1.0,
+  offset 0).
+- The live files are still **0.1.1**; `v0.1.3` fixes the HA 2026.12 climate deprecations
+  and adds room editing to the options flow. Update the files before relying on options
+  editing.
+- In shadow, `gate_open=true`, `demand=true`, computed flow ~51 °C at 10.5 °C outdoor and
+  21.5 °C target. Nothing was written to the boiler.
 
 ## Historical data for replay and autotune
 
