@@ -23,35 +23,35 @@
         }
       }
     },
-    "options": {
-      "step": {
-        "init": {
-          "title": "OpenTherm Thermostat options",
-          "description": "Change the source entities. Tuning values are exposed as number entities.",
-          "data": {
-            "gateway_id": "Gateway ID",
-            "gate_mode": "Gate mode",
-            "target_entity": "Target climate",
-            "outdoor_temperature": "Outdoor temperature",
-            "boiler_status": "Boiler status (Netatmo)",
-            "dhw_sensor": "DHW active",
-            "fault_sensor": "Boiler fault",
-            "actual_flow_sensor": "Actual control setpoint",
-            "flow_sensor": "Flow water temperature",
-            "return_sensor": "Return water temperature",
-            "modulation_sensor": "Relative modulation",
-            "ch_sensor": "Central heating active",
-            "flame_sensor": "Flame active",
-            "windows": "Window sensors"
-          }
-        }
-      }
-    },
     "error": {
       "gateway_unavailable": "The opentherm_gw integration is not loaded or its services are missing."
     },
     "abort": {
       "already_configured": "This gateway is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "OpenTherm Thermostat options",
+        "description": "Change the source entities. Tuning values are exposed as number entities.",
+        "data": {
+          "gateway_id": "Gateway ID",
+          "gate_mode": "Gate mode",
+          "target_entity": "Target climate",
+          "outdoor_temperature": "Outdoor temperature",
+          "boiler_status": "Boiler status (Netatmo)",
+          "dhw_sensor": "DHW active",
+          "fault_sensor": "Boiler fault",
+          "actual_flow_sensor": "Actual control setpoint",
+          "flow_sensor": "Flow water temperature",
+          "return_sensor": "Return water temperature",
+          "modulation_sensor": "Relative modulation",
+          "ch_sensor": "Central heating active",
+          "flame_sensor": "Flame active",
+          "windows": "Window sensors"
+        }
+      }
     }
   }
 }

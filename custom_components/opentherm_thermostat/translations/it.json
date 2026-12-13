@@ -23,35 +23,35 @@
         }
       }
     },
-    "options": {
-      "step": {
-        "init": {
-          "title": "Opzioni Termostato OpenTherm",
-          "description": "Modifica le entità sorgente. I valori di taratura sono esposti come entità number.",
-          "data": {
-            "gateway_id": "ID gateway",
-            "gate_mode": "Modalità gate",
-            "target_entity": "Climate di riferimento",
-            "outdoor_temperature": "Temperatura esterna",
-            "boiler_status": "Stato caldaia (Netatmo)",
-            "dhw_sensor": "ACS attiva",
-            "fault_sensor": "Guasto caldaia",
-            "actual_flow_sensor": "Setpoint di controllo reale",
-            "flow_sensor": "Temperatura mandata",
-            "return_sensor": "Temperatura ritorno",
-            "modulation_sensor": "Modulazione relativa",
-            "ch_sensor": "Riscaldamento attivo",
-            "flame_sensor": "Fiamma attiva",
-            "windows": "Sensori finestre"
-          }
-        }
-      }
-    },
     "error": {
       "gateway_unavailable": "L'integrazione opentherm_gw non è caricata o i suoi servizi non sono disponibili."
     },
     "abort": {
       "already_configured": "Questo gateway è già configurato."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opzioni Termostato OpenTherm",
+        "description": "Modifica le entità sorgente. I valori di taratura sono esposti come entità number.",
+        "data": {
+          "gateway_id": "ID gateway",
+          "gate_mode": "Modalità gate",
+          "target_entity": "Climate di riferimento",
+          "outdoor_temperature": "Temperatura esterna",
+          "boiler_status": "Stato caldaia (Netatmo)",
+          "dhw_sensor": "ACS attiva",
+          "fault_sensor": "Guasto caldaia",
+          "actual_flow_sensor": "Setpoint di controllo reale",
+          "flow_sensor": "Temperatura mandata",
+          "return_sensor": "Temperatura ritorno",
+          "modulation_sensor": "Modulazione relativa",
+          "ch_sensor": "Riscaldamento attivo",
+          "flame_sensor": "Fiamma attiva",
+          "windows": "Sensori finestre"
+        }
+      }
     }
   }
 }

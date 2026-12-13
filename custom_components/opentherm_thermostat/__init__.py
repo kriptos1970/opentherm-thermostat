@@ -25,6 +25,8 @@ from .coordinator import RuntimeData
 
 _LOGGER = logging.getLogger(__name__)
 
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
 PLATFORMS = [
     Platform.CLIMATE,
     Platform.NUMBER,

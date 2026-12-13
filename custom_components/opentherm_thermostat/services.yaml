@@ -8,10 +8,10 @@ set_runtime_mode:
       selector:
         select:
           options:
-            - off
-            - shadow
-            - active
-            - manual
+            - "off"
+            - "shadow"
+            - "active"
+            - "manual"
     entry_id:
       name: Config entry
       required: false
@@ -28,9 +28,9 @@ set_control_mode:
       selector:
         select:
           options:
-            - curve
-            - curve_pid
-            - pid
+            - "curve"
+            - "curve_pid"
+            - "pid"
     entry_id:
       name: Config entry
       required: false
@@ -76,8 +76,8 @@ autotune:
       selector:
         select:
           options:
-            - analyze
-            - apply
+            - "analyze"
+            - "apply"
     kp:
       name: Kp override
       required: false
