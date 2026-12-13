@@ -146,8 +146,10 @@ Pure-Python least squares; **no numpy/scipy dependency**.
       select, sensor, binary_sensor, button, services, diagnostics.
 - [x] Integration tests: config flow, shadow never writes, active writes and releases,
       manual mode uses the manual flow.
-- [ ] Historical replay from `/share/riscaldamento/riscaldamento.db`.
-- [ ] HACS validation and first public release.
+- [x] Replay CLI (`scripts/replay.py`) and parity test for the historical log.
+- [x] Public GitHub repository and `v0.1.0` release.
+- [ ] Run the replay on the real `/share/riscaldamento/riscaldamento.db`.
+- [ ] HACS validation on the public repository.
 
 ## Historical data for replay and autotune
 

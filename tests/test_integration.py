@@ -59,6 +59,28 @@ async def test_config_flow_creates_entry(hass: HomeAssistant, enable_custom_inte
     assert result["data"]["gateway_id"] == "otgw"
 
 
+async def test_options_flow_changes_gate_mode(
+    hass: HomeAssistant, enable_custom_integrations
+):
+    await _register_services(hass)
+    entry = MockConfigEntry(domain=DOMAIN, data=DATA, unique_id="otgw")
+    entry.add_to_hass(hass)
+
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    assert result["type"] is FlowResultType.FORM
+
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"],
+        {
+            "gateway_id": "otgw",
+            "gate_mode": "full",
+            "outdoor_temperature": "sensor.outdoor",
+        },
+    )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"]["gate_mode"] == "full"
+
+
 async def test_shadow_mode_never_writes(
     hass: HomeAssistant, enable_custom_integrations
 ):
