@@ -43,7 +43,7 @@ mode, so `CS calcolato` and `CS reale` differ.
 
 ![Grafici: 24-hour statistics for the rooms, outside and boiler](docs/images/dashboard-grafici.png)
 
-The **Grafici** view adds 24-hour hourly statistics for the rooms, the outside, heating, domestic
+The **Charts** view adds 24-hour hourly statistics for the rooms, the outside, heating, domestic
 hot water and flue gas, one card per entity.
 
 ## How it works
