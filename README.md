@@ -18,6 +18,27 @@ continuous flow-temperature setpoint and the boiler modulates its burner to foll
 integration owns that setpoint, adds a weather-compensation curve, a PI(D) correction on the
 room temperature, CH management, and an offline autotune.
 
+## Dashboard
+
+Every control and diagnostic is a normal entity, so the UI is plain Lovelace. The reference
+dashboard keeps the boiler on one screen:
+
+![Controlli: the reference dashboard for the integration](docs/images/dashboard-controlli.png)
+
+The **Controlli** view shows, top to bottom:
+
+- **Panoramica** — live thermostat state (computed and actual CS, curve, room error, flow,
+  modulation) and plant status (demand, window, fault, DHW, target, weighted room temperature).
+- **Taratura** — PID gains, comfort band, ramp, curve, flow limits, window penalty and manual
+  flow as sliders.
+- **Controllo e comandi** — runtime and control mode, autotune analysis and confidence, and the
+  release action.
+- **Stanze** — one panel per room with temperature, weight and offset, plus the totals.
+
+The cards are [Mushroom](https://github.com/piitaya/lovelace-mushroom) cards on the
+`caldaia-opentherm` dashboard; the screenshot comes from the live installation in `shadow`
+mode, so `CS calcolato` and `CS reale` differ.
+
 ## How it works
 
 ```

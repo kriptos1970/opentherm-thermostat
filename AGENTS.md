@@ -171,6 +171,9 @@ Pure-Python least squares; **no numpy/scipy dependency**.
 - Brand images live in `custom_components/opentherm_thermostat/brand/` (Home Assistant
   2026.3+ reads them locally). The `home-assistant/brands` repository no longer accepts
   brand icons for new custom integrations; do not open a PR there.
+- Dashboard screenshots for the README live in `docs/images/`;
+  `dashboard-controlli.png` is rendered from the live `Controlli` view (sidebar and toolbar
+  cropped, 1600 px wide).
 
 ## Current status
 
