@@ -39,7 +39,7 @@ The cards are [Mushroom](https://github.com/piitaya/lovelace-mushroom) cards on 
 `caldaia-opentherm` dashboard; the screenshot comes from the live installation in `shadow`
 mode, so `CS calcolato` and `CS reale` differ.
 
-### Grafici
+### Charts
 
 ![Grafici: 24-hour statistics for the rooms, outside and boiler](docs/images/dashboard-grafici.png)
 
