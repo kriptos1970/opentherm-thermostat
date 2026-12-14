@@ -166,8 +166,10 @@ Pure-Python least squares; **no numpy/scipy dependency**.
 - Lint: `ruff` (config in `pyproject.toml`).
 - No secrets, no real addresses, no API keys in the repo.
 - Commit messages: imperative, scoped (e.g. `pid: add anti-windup clamp`).
-- Deep-dive documentation: `docs/CONTROLLO.md` (Italian) for the curve, PID, weights and
+- Deep-dive documentation: `docs/CONTROL.md` (English) for the curve, PID, weights and
   offsets.
+- Documentation (README, `docs/`, code comments and docstrings) is written in **English**;
+  Italian appears only in the `it.json` UI translation.
 - Brand images live in `custom_components/opentherm_thermostat/brand/` (Home Assistant
   2026.3+ reads them locally). The `home-assistant/brands` repository no longer accepts
   brand icons for new custom integrations; do not open a PR there.

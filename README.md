@@ -131,9 +131,8 @@ the mode selectors as `select` entities.
 
 ## Documentation
 
-- [Controllo: PID, curva, pesi e offset](docs/CONTROLLO.md) — scheda di approfondimento in
-  italiano su come viene calcolata la mandata: formula della curva, parametri, PID,
-  anti-windup, rampa, pesi delle stanze e offset.
+- [Control: PID, curve, weights and offsets](docs/CONTROL.md) — how the flow setpoint is
+  computed: curve formula, parameters, PID, anti-windup, ramp, room weights and offsets.
 
 ## Services
 
