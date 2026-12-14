@@ -39,6 +39,13 @@ The cards are [Mushroom](https://github.com/piitaya/lovelace-mushroom) cards on 
 `caldaia-opentherm` dashboard; the screenshot comes from the live installation in `shadow`
 mode, so `CS calcolato` and `CS reale` differ.
 
+### Grafici
+
+![Grafici: 24-hour statistics for the rooms, outside and boiler](docs/images/dashboard-grafici.png)
+
+The **Grafici** view adds 24-hour hourly statistics for the rooms, the outside, heating, domestic
+hot water and flue gas, one card per entity.
+
 ## How it works
 
 ```
